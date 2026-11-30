@@ -1,0 +1,619 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111116">
+<title>H GAMING STORE | متجر الألعاب</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+ --bg:#101014;
+ --panel:#19191f;
+ --panel2:#202027;
+ --purple:#9254db;
+ --light:#c69aff;
+ --text:#f7f5fa;
+ --muted:#a7a2b0;
+ --border:#302d38;
+ --green:#50d69a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:'Cairo',Arial,sans-serif;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.container{width:min(1200px,92%);margin:auto}
+header{
+ position:sticky;top:0;z-index:20;
+ background:#111116ed;backdrop-filter:blur(15px);
+ border-bottom:1px solid var(--border);
+}
+.nav{
+ min-height:75px;display:flex;align-items:center;
+ justify-content:space-between;gap:15px;flex-wrap:wrap;
+}
+.logo{font-size:24px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--light)}
+.navlinks{display:flex;gap:22px;color:#d5d0dc;font-size:14px}
+.navlinks a:hover{color:var(--light)}
+.nav-actions{display:flex;gap:9px}
+.btn{
+ border:0;border-radius:10px;padding:11px 17px;
+ background:var(--purple);color:white;font-weight:800;
+ transition:.2s;
+}
+.btn:hover{background:#a66be9;transform:translateY(-2px)}
+.btn.secondary{background:var(--panel2);border:1px solid var(--border)}
+.btn.secondary:hover{border-color:var(--purple)}
+.cart-count{
+ background:#bd91f3;color:#17101f;border-radius:20px;
+ padding:2px 7px;font-size:12px;margin-right:3px;
+}
+.hero{
+ margin-top:25px;min-height:380px;border-radius:23px;
+ overflow:hidden;position:relative;display:flex;
+ align-items:center;padding:45px;
+ background:linear-gradient(90deg,#100e16 5%,#171020e8 48%,#16101b70),
+ url('https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1500&q=85') center/cover;
+ border:1px solid #3d2c50;
+}
+.hero-content{max-width:540px;position:relative}
+.eyebrow{color:var(--light);font-size:13px;font-weight:800}
+.hero h1{font-size:clamp(35px,6vw,62px);line-height:1.25;margin:12px 0}
+.hero h1 span{color:var(--light)}
+.hero p{color:#c6bfce;line-height:2}
+.hero-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.section{padding:48px 0}
+.section-head{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:15px;flex-wrap:wrap;margin-bottom:22px;
+}
+.section-head h2{font-size:25px;margin:0}
+.section-head p{color:var(--muted);font-size:13px;margin:5px 0}
+.search{
+ width:min(350px,100%);background:var(--panel);
+ border:1px solid var(--border);border-radius:11px;
+ color:white;padding:12px 15px;outline:none;
+}
+.search:focus{border-color:var(--purple)}
+.categories{display:flex;gap:9px;overflow-x:auto;padding:5px 0 18px}
+.category{
+ white-space:nowrap;background:var(--panel);
+ border:1px solid var(--border);color:#ddd;
+ padding:9px 17px;border-radius:30px;
+}
+.category.active,.category:hover{
+ background:var(--purple);border-color:var(--purple);color:white;
+}
+.products{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;
+}
+.product{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:16px;overflow:hidden;transition:.25s;
+}
+.product:hover{transform:translateY(-5px);border-color:#8252ad}
+.product-image{
+ height:205px;background:#24212b;position:relative;overflow:hidden;
+}
+.product-image img{
+ width:100%;height:100%;object-fit:contain;
+ padding:12px;transition:.3s;
+}
+.product:hover img{transform:scale(1.05)}
+.tag{
+ position:absolute;top:12px;right:12px;
+ background:#362345;color:#d8b7ff;
+ padding:5px 10px;border-radius:20px;font-size:11px;
+}
+.product-info{padding:15px}
+.brand{font-size:11px;color:var(--light);font-weight:800}
+.product h3{font-size:16px;margin:5px 0}
+.description{font-size:12px;color:var(--muted);min-height:38px}
+.price-row{display:flex;align-items:center;justify-content:space-between;margin:13px 0}
+.price{font-size:19px;color:#d5b3ff;font-weight:900}
+.old-price{font-size:11px;color:#817b89;text-decoration:line-through}
+.product-actions{display:flex;gap:7px}
+.product-actions button{flex:1;padding:9px 5px;font-size:12px}
+.empty{
+ grid-column:1/-1;text-align:center;padding:45px;color:var(--muted);
+ background:var(--panel);border-radius:14px;
+}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.feature{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:15px;padding:22px;
+}
+.feature-icon{font-size:25px}
+.feature h3{font-size:16px}
+.feature p{font-size:13px;color:var(--muted);line-height:1.9}
+.cart-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:20px}
+.panel{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:15px;padding:20px;
+}
+.cart-item{
+ display:flex;align-items:center;gap:13px;
+ border-bottom:1px solid var(--border);padding:13px 0;
+}
+.cart-item img{
+ width:78px;height:72px;object-fit:contain;
+ background:#25222c;border-radius:9px;
+}
+.cart-item-info{flex:1}
+.cart-item-info strong{display:block;font-size:14px}
+.cart-item-info small{color:var(--muted)}
+.qty{display:flex;align-items:center;gap:9px}
+.qty button{
+ background:#30263b;color:white;border:0;
+ border-radius:7px;width:27px;height:27px;
+}
+.remove{background:none;color:#ef8181;border:0;font-size:12px}
+.summary-line{
+ display:flex;justify-content:space-between;
+ margin:12px 0;color:#d0cbd5;font-size:14px;
+}
+.summary-line.total{
+ border-top:1px solid var(--border);padding-top:15px;
+ font-size:20px;color:white;font-weight:900;
+}
+.coupon-row{display:flex;gap:7px;margin:18px 0}
+.coupon-row input{
+ min-width:0;flex:1;background:#111116;color:white;
+ border:1px solid var(--border);border-radius:9px;padding:10px;
+}
+.notice{font-size:12px;color:var(--green);min-height:20px}
+.checkout-form{display:grid;gap:13px}
+.field label{display:block;font-size:13px;margin-bottom:6px;color:#ddd}
+.field input,.field select,.field textarea{
+ width:100%;padding:12px;background:#111116;
+ color:white;border:1px solid var(--border);
+ border-radius:9px;outline:none;
+}
+.field input:focus,.field select:focus{border-color:var(--purple)}
+.payment-methods{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+}
+.payment-option{
+ border:1px solid var(--border);background:#17171e;
+ padding:13px;border-radius:10px;display:flex;
+ align-items:center;gap:9px;font-size:13px;
+}
+.payment-option:has(input:checked){
+ border-color:var(--purple);background:#291d38;
+}
+.payment-option input{accent-color:var(--purple)}
+.demo-warning{
+ background:#30251b;border:1px solid #77512a;
+ color:#f0c88b;padding:12px;border-radius:9px;
+ font-size:12px;line-height:1.8;
+}
+.success{
+ text-align:center;padding:30px 15px;
+}
+.success-icon{font-size:55px}
+.success h2{color:var(--green)}
+.success p{color:var(--muted);line-height:1.9}
+footer{
+ background:#17151d;border-top:1px solid var(--border);
+ padding:35px 0;margin-top:40px;
+}
+.footer-content{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{color:var(--muted);font-size:12px;line-height:2}
+.modal{
+ position:fixed;inset:0;background:#000b;z-index:50;
+ display:none;align-items:center;justify-content:center;padding:15px;
+}
+.modal.show{display:flex}
+.modal-content{
+ background:#191820;border:1px solid #514064;
+ border-radius:17px;width:min(500px,100%);
+ max-height:90vh;overflow:auto;padding:22px;
+}
+.modal-top{display:flex;justify-content:space-between;align-items:center}
+.close{background:#302b38;border:0;color:white;border-radius:8px;padding:7px 12px}
+.detail-image{width:100%;height:230px;object-fit:contain;background:#24212b;border-radius:12px}
+.hidden{display:none!important}
+@media(max-width:850px){
+ .products{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cart-layout{grid-template-columns:1fr}
+ .hero{padding:30px;min-height:330px}
+}
+@media(max-width:520px){
+ .nav{padding:12px 0}
+ .navlinks{order:3;width:100%;justify-content:center;gap:16px}
+ .logo{font-size:21px}
+ .hero{padding:23px;min-height:320px}
+ .hero h1{font-size:36px}
+ .section{padding:32px 0}
+ .section-head h2{font-size:21px}
+ .products{gap:10px}
+ .product-image{height:145px}
+ .product-info{padding:10px}
+ .product h3{font-size:14px}
+ .price{font-size:16px}
+ .product-actions{flex-direction:column}
+ .feature-grid{grid-template-columns:1fr}
+ .cart-item{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="container nav">
+  <a href="#home" class="logo">H <span>GAMING</span></a>
+  <nav class="navlinks">
+   <a href="#home">الرئيسية</a>
+   <a href="#products">المنتجات</a>
+   <a href="#about">من نحن</a>
+  </nav>
+  <div class="nav-actions">
+   <a href="#cart" class="btn secondary">🛒 السلة <span id="cartCount" class="cart-count">0</span></a>
+  </div>
+ </div>
+</header>
+
+<main class="container">
+ <section class="hero" id="home">
+  <div class="hero-content">
+   <div class="eyebrow">WELCOME TO H GAMING STORE</div>
+   <h1>ارتقِ بتجربتك<br><span>إلى مستوى آخر.</span></h1>
+   <p>اكتشف عالم الألعاب من أجهزة وإكسسوارات وألعاب ومستلزمات اللاعبين. كل ما تحتاجه في مكان واحد.</p>
+   <div class="hero-buttons">
+    <a href="#products" class="btn">اكتشف المنتجات ←</a>
+    <a href="#about" class="btn secondary">عن المتجر</a>
+   </div>
+  </div>
+ </section>
+
+ <section class="section" id="products">
+  <div class="section-head">
+   <div>
+    <h2>اكتشف المنتجات</h2>
+    <p>اختيارات مميزة لعشاق الألعاب الإلكترونية</p>
+   </div>
+   <input class="search" id="search" placeholder="ابحث عن منتج أو شركة..." oninput="renderProducts()">
+  </div>
+  <div class="categories" id="categories">
+   <button class="category active" data-cat="الكل">الكل</button>
+   <button class="category" data-cat="أجهزة">أجهزة الألعاب</button>
+   <button class="category" data-cat="سماعات">السماعات</button>
+   <button class="category" data-cat="إكسسوارات">الإكسسوارات</button>
+   <button class="category" data-cat="شاشات">الشاشات</button>
+   <button class="category" data-cat="ألعاب">الألعاب</button>
+   <button class="category" data-cat="مستلزمات">المستلزمات</button>
+  </div>
+  <div class="products" id="productsGrid"></div>
+ </section>
+
+ <section class="section" id="cart">
+  <div class="section-head">
+   <div>
+    <h2>سلة المشتريات</h2>
+    <p>راجع المنتجات قبل إتمام طلبك</p>
+   </div>
+  </div>
+  <div class="cart-layout">
+   <div class="panel">
+    <div id="cartItems"><div class="empty">سلتك فارغة، ابدأ بإضافة المنتجات.</div></div>
+   </div>
+   <div class="panel">
+    <h3>ملخص الطلب</h3>
+    <div class="coupon-row">
+     <input id="coupon" placeholder="كود الخصم">
+     <button class="btn" onclick="applyCoupon()">تطبيق</button>
+    </div>
+    <div id="couponMessage" class="notice"></div>
+    <div class="summary-line"><span>المجموع الفرعي</span><b id="subtotal">0.00 ر.س</b></div>
+    <div class="summary-line"><span>الخصم</span><b id="discountValue">0.00 ر.س</b></div>
+    <div class="summary-line"><span>ضريبة القيمة المضافة (15%)</span><b id="tax">0.00 ر.س</b></div>
+    <div class="summary-line"><span>الشحن</span><b id="shipping">0.00 ر.س</b></div>
+    <div class="summary-line total"><span>الإجمالي</span><b id="total">0.00 ر.س</b></div>
+    <button class="btn" style="width:100%" onclick="openCheckout()">متابعة إلى الدفع ←</button>
+    <p style="color:var(--muted);font-size:11px;line-height:1.8">الشحن مجاني للطلبات التي تبلغ 500 ريال أو أكثر. الأسعار افتراضية للمشروع الدراسي.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="section" id="about">
+  <div class="section-head"><div><h2>لماذا H GAMING؟</h2><p>تجربة تسوق منظمة وسهلة</p></div></div>
+  <div class="feature-grid">
+   <div class="feature"><div class="feature-icon">🛍️</div><h3>تسوق سهل</h3><p>تصفح المنتجات وابحث عنها وأضف ما تحتاجه إلى سلة المشتريات.</p></div>
+   <div class="feature"><div class="feature-icon">💳</div><h3>طرق دفع متنوعة</h3><p>التعرف على وسائل الدفع الإلكتروني المختلفة وكيفية اختيار الطريقة المناسبة.</p></div>
+   <div class="feature"><div class="feature-icon">📦</div><h3>خدمة التوصيل</h3><p>توضيح رسوم الشحن ومراحل تجهيز الطلب وتوصيله للعميل.</p></div>
+  </div>
+ </section>
+
+ <section class="section" id="payment-info">
+  <div class="section-head"><div><h2>طرق الدفع في المتاجر الإلكترونية</h2><p>تعرف على وسائل الدفع المستخدمة في التجارة الإلكترونية</p></div></div>
+  <div class="feature-grid">
+   <div class="feature"><h3>💳 البطاقات البنكية</h3><p>مثل مدى وVisa وMastercard، وتتيح دفع قيمة المشتريات إلكترونيًا.</p></div>
+   <div class="feature"><h3>📱 المحافظ الرقمية</h3><p>مثل Apple Pay وSTC Bank، وتتيح الدفع باستخدام المحفظة الرقمية.</p></div>
+   <div class="feature"><h3>🚚 الدفع عند الاستلام</h3><p>يدفع العميل قيمة الطلب عند استلام المنتجات من شركة التوصيل.</p></div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="container footer-content">
+  <div><div class="logo">H <span>GAMING</span></div><p>متجرك لعالم الألعاب والإكسسوارات.</p></div>
+  <div><strong>مشروع التجارة الإلكترونية</strong><p>مشروع تعليمي للمرحلة المتوسطة<br>جميع الأسعار وعمليات الدفع تجريبية.</p></div>
+ </div>
+</footer>
+
+<div class="modal" id="detailModal" onclick="if(event.target===this)closeModal('detailModal')">
+ <div class="modal-content">
+  <div class="modal-top"><h3>تفاصيل المنتج</h3><button class="close" onclick="closeModal('detailModal')">✕</button></div>
+  <div id="detailContent"></div>
+ </div>
+</div>
+
+<div class="modal" id="checkoutModal" onclick="if(event.target===this)closeModal('checkoutModal')">
+ <div class="modal-content">
+  <div class="modal-top"><h3>إتمام الطلب</h3><button class="close" onclick="closeModal('checkoutModal')">✕</button></div>
+  <div id="checkoutContent">
+   <div class="demo-warning">هذه محاكاة تعليمية للدفع الإلكتروني. لا تدخل بيانات بطاقة بنكية حقيقية، ولا يتم تحصيل أي أموال.</div>
+   <form class="checkout-form" id="orderForm">
+    <div class="field"><label>اسم العميل</label><input required maxlength="60" placeholder="اسم تجريبي"></div>
+    <div class="field"><label>البريد الإلكتروني</label><input required type="email" placeholder="example@email.com"></div>
+    <div class="field"><label>المدينة</label><select required><option value="">اختر المدينة</option><option>جدة</option><option>الرياض</option><option>مكة المكرمة</option><option>المدينة المنورة</option><option>الدمام</option><option>مدينة أخرى</option></select></div>
+    <div class="field">
+     <label>اختر طريقة الدفع</label>
+     <div class="payment-methods">
+      <label class="payment-option"><input type="radio" name="payment" value="مدى" required> 💳 مدى</label>
+      <label class="payment-option"><input type="radio" name="payment" value="Visa"> 💳 Visa</label>
+      <label class="payment-option"><input type="radio" name="payment" value="Mastercard"> 💳 Mastercard</label>
+      <label class="payment-option"><input type="radio" name="payment" value="Apple Pay">  Apple Pay</label>
+      <label class="payment-option"><input type="radio" name="payment" value="STC Bank"> 📱 STC Bank</label>
+      <label class="payment-option"><input type="radio" name="payment" value="الدفع عند الاستلام"> 🚚 عند الاستلام</label>
+     </div>
+    </div>
+    <div class="summary-line total"><span>المبلغ المطلوب</span><b id="checkoutTotal">0.00 ر.س</b></div>
+    <button class="btn" type="submit">تأكيد الطلب التجريبي</button>
+   </form>
+  </div>
+ </div>
+</div>
+
+<script>
+const products = [
+ {id:1,brand:"SONY",name:"PlayStation 5 Slim",category:"أجهزة",price:1899,old:2099,
+ desc:"جهاز ألعاب منزلي من سوني بتصميم Slim.",image:"https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=700&q=85"},
+ {id:2,brand:"JBL",name:"JBL Quantum Headset",category:"سماعات",price:349,old:399,
+ desc:"سماعة ألعاب من JBL لتجربة صوتية غامرة.",image:"https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=700&q=85"},
+ {id:3,brand:"LOGITECH",name:"Logitech G502 Mouse",category:"إكسسوارات",price:229,old:269,
+ desc:"ماوس ألعاب من Logitech بتحكم دقيق.",image:"https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=700&q=85"},
+ {id:4,brand:"RAZER",name:"Razer Gaming Keyboard",category:"إكسسوارات",price:399,old:449,
+ desc:"لوحة مفاتيح ألعاب بإضاءة RGB.",image:"https://images.unsplash.com/photo-1541140532154-b024d705b90a?auto=format&fit=crop&w=700&q=85"},
+ {id:5,brand:"SAMSUNG",name:"Gaming Monitor 27",category:"شاشات",price:999,old:1199,
+ desc:"شاشة ألعاب بقياس 27 بوصة.",image:"https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=700&q=85"},
+ {id:6,brand:"MICROSOFT",name:"Xbox Wireless Controller",category:"أجهزة",price:279,old:329,
+ desc:"يد تحكم لاسلكية لأجهزة Xbox.",image:"https://images.unsplash.com/photo-1592840496694-26d035b52b48?auto=format&fit=crop&w=700&q=85"},
+ {id:7,brand:"STEELSERIES",name:"Gaming Headset",category:"سماعات",price:459,old:499,
+ desc:"سماعة ألعاب مريحة للاستخدام الطويل.",image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=85"},
+ {id:8,brand:"GAMING",name:"Gaming Chair",category:"مستلزمات",price:649,old:749,
+ desc:"كرسي مخصص لجلسات الألعاب.",image:"https://images.unsplash.com/photo-1587840171670-8b850147754e?auto=format&fit=crop&w=700&q=85"},
+ {id:9,brand:"GAMING PC",name:"RGB Gaming Setup",category:"أجهزة",price:4299,old:4599,
+ desc:"تجميعة كمبيوتر ألعاب بمظهر عصري.",image:"https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=700&q=85"},
+ {id:10,brand:"GAMING",name:"Racing Game",category:"ألعاب",price:249,old:299,
+ desc:"لعبة سباقات سيارات. السعر افتراضي.",image:"https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=700&q=85"},
+ {id:11,brand:"LOGITECH",name:"Gaming Microphone",category:"إكسسوارات",price:299,old:349,
+ desc:"ميكروفون للألعاب والمحادثات.",image:"https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=700&q=85"},
+ {id:12,brand:"GAMING",name:"Gaming Accessories",category:"مستلزمات",price:149,old:179,
+ desc:"مجموعة مستلزمات للاعبين.",image:"https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=700&q=85"}
+];
+
+let cart=[];
+let selectedCategory="الكل";
+let couponApplied=false;
+
+const money=n=>n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" ر.س";
+const productById=id=>products.find(p=>p.id===id);
+
+function renderProducts(){
+ const query=document.getElementById("search").value.trim().toLowerCase();
+ const filtered=products.filter(p=>
+  (selectedCategory==="الكل"||p.category===selectedCategory)&&
+  (p.name+" "+p.brand+" "+p.category).toLowerCase().includes(query)
+ );
+ const grid=document.getElementById("productsGrid");
+ if(!filtered.length){
+  grid.innerHTML='<div class="empty">لم نجد منتجات مطابقة لبحثك.</div>';return;
+ }
+ grid.innerHTML=filtered.map(p=>`
+ <article class="product">
+  <div class="product-image">
+   <span class="tag">${p.category}</span>
+   <img src="${p.image}" alt="${p.name}" loading="lazy"
+    onerror="this.onerror=null;this.src='https://placehold.co/600x400/24212b/c69aff?text=H+GAMING'">
+  </div>
+  <div class="product-info">
+   <div class="brand">${p.brand}</div>
+   <h3>${p.name}</h3>
+   <div class="description">${p.desc}</div>
+   <div class="price-row">
+    <span class="price">${p.price.toLocaleString("en-US")} ر.س</span>
+    <span class="old-price">${p.old.toLocaleString("en-US")}</span>
+   </div>
+   <div class="product-actions">
+    <button class="btn" onclick="addToCart(${p.id})">أضف للسلة</button>
+    <button class="btn secondary" onclick="showDetails(${p.id})">التفاصيل</button>
+   </div>
+  </div>
+ </article>`).join("");
+}
+
+document.getElementById("categories").addEventListener("click",e=>{
+ const btn=e.target.closest("[data-cat]");
+ if(!btn)return;
+ selectedCategory=btn.dataset.cat;
+ document.querySelectorAll(".category").forEach(b=>b.classList.toggle("active",b===btn));
+ renderProducts();
+});
+
+function addToCart(id){
+ const item=cart.find(x=>x.id===id);
+ if(item)item.qty++;
+ else cart.push({id,qty:1});
+ updateCart();
+}
+
+function changeQty(id,amount){
+ const item=cart.find(x=>x.id===id);
+ if(!item)return;
+ item.qty+=amount;
+ if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
+ updateCart();
+}
+
+function removeItem(id){
+ cart=cart.filter(x=>x.id!==id);
+ updateCart();
+}
+
+function subtotal(){
+ return cart.reduce((sum,x)=>sum+productById(x.id).price*x.qty,0);
+}
+function discountAmount(){
+ return couponApplied?subtotal()*.10:0;
+}
+function shippingAmount(){
+ return subtotal()===0||subtotal()>=500?0:20;
+}
+function taxAmount(){
+ return (subtotal()-discountAmount())*.15;
+}
+function totalAmount(){
+ return subtotal()-discountAmount()+taxAmount()+shippingAmount();
+}
+
+function updateCart(){
+ const box=document.getElementById("cartItems");
+ const count=cart.reduce((s,x)=>s+x.qty,0);
+ document.getElementById("cartCount").textContent=count;
+ if(!cart.length){
+  box.innerHTML='<div class="empty">سلتك فارغة، ابدأ بإضافة المنتجات.</div>';
+ }else{
+  box.innerHTML=cart.map(x=>{
+   const p=productById(x.id);
+   return `<div class="cart-item">
+    <img src="${p.image}" alt="${p.name}">
+    <div class="cart-item-info"><strong>${p.name}</strong><small>${money(p.price)}</small></div>
+    <div class="qty">
+     <button onclick="changeQty(${p.id},-1)">−</button>
+     <b>${x.qty}</b>
+     <button onclick="changeQty(${p.id},1)">+</button>
+    </div>
+    <button class="remove" onclick="removeItem(${p.id})">حذف</button>
+   </div>`;
+  }).join("");
+ }
+ document.getElementById("subtotal").textContent=money(subtotal());
+ document.getElementById("discountValue").textContent=money(discountAmount());
+ document.getElementById("tax").textContent=money(taxAmount());
+ document.getElementById("shipping").textContent=money(shippingAmount());
+ document.getElementById("total").textContent=money(totalAmount());
+ document.getElementById("checkoutTotal").textContent=money(totalAmount());
+}
+
+function applyCoupon(){
+ const code=document.getElementById("coupon").value.trim().toUpperCase();
+ const msg=document.getElementById("couponMessage");
+ if(code==="HSTORE10"){
+  couponApplied=true;
+  msg.textContent="تم تطبيق خصم 10% بنجاح.";
+ }else{
+  couponApplied=false;
+  msg.textContent="الكود غير صحيح. جرّب HSTORE10.";
+ }
+ updateCart();
+}
+
+function showDetails(id){
+ const p=productById(id);
+ document.getElementById("detailContent").innerHTML=`
+ <img class="detail-image" src="${p.image}" alt="${p.name}">
+ <div class="brand" style="margin-top:15px">${p.brand}</div>
+ <h2>${p.name}</h2>
+ <p style="color:var(--muted);line-height:2">${p.desc}</p>
+ <h2 style="color:var(--light)">${money(p.price)}</h2>
+ <button class="btn" style="width:100%" onclick="addToCart(${p.id});closeModal('detailModal')">أضف إلى السلة</button>`;
+ openModal("detailModal");
+}
+
+function openModal(id){document.getElementById(id).classList.add("show")}
+function closeModal(id){document.getElementById(id).classList.remove("show")}
+
+function openCheckout(){
+ if(!cart.length){
+  alert("سلة المشتريات فارغة. أضف منتجًا أولاً.");
+  return;
+ }
+ document.getElementById("checkoutTotal").textContent=money(totalAmount());
+ document.getElementById("checkoutContent").classList.remove("hidden");
+ openModal("checkoutModal");
+}
+
+document.getElementById("orderForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ if(!cart.length)return;
+ const method=new FormData(this).get("payment");
+ if(!method){
+  alert("اختر طريقة الدفع أولاً.");
+  return;
+ }
+ const orderNumber="HG-"+Math.floor(100000+Math.random()*900000);
+ document.getElementById("checkoutContent").innerHTML=`
+ <div class="success">
+  <div class="success-icon">✓</div>
+  <h2>تم إنشاء الطلب التجريبي!</h2>
+  <p>رقم الطلب: <strong>${orderNumber}</strong></p>
+  <p>طريقة الدفع المختارة: <strong>${method}</strong></p>
+  <p>إجمالي الطلب: <strong>${money(totalAmount())}</strong></p>
+  <div class="demo-warning">هذه نتيجة محاكاة تعليمية فقط. لم يتم تنفيذ دفع حقيقي أو إرسال طلب شراء فعلي.</div>
+  <button class="btn" style="width:100%;margin-top:18px" onclick="finishOrder()">العودة إلى المتجر</button>
+ </div>`;
+});
+
+function finishOrder(){
+ cart=[];
+ couponApplied=false;
+ document.getElementById("coupon").value="";
+ document.getElementById("couponMessage").textContent="";
+ document.getElementById("orderForm").reset();
+ updateCart();
+ closeModal("checkoutModal");
+ document.getElementById("checkoutContent").classList.remove("hidden");
+ document.getElementById("checkoutContent").innerHTML=`
+ <div class="demo-warning">هذه محاكاة تعليمية للدفع الإلكتروني. لا تدخل بيانات بطاقة بنكية حقيقية، ولا يتم تحصيل أي أموال.</div>
+ <form class="checkout-form" id="orderForm">
+  <div class="field"><label>اسم العميل</label><input required maxlength="60" placeholder="اسم تجريبي"></div>
+  <div class="field"><label>البريد الإلكتروني</label><input required type="email" placeholder="example@email.com"></div>
+  <div class="field"><label>المدينة</label><select required><option value="">اختر المدينة</option><option>جدة</option><option>الرياض</option><option>مكة المكرمة</option><option>المدينة المنورة</option><option>الدمام</option><option>مدينة أخرى</option></select></div>
+  <div class="field"><label>طريقة الدفع</label><div class="payment-methods">
+   <label class="payment-option"><input type="radio" name="payment" value="مدى" required> 💳 مدى</label>
+   <label class="payment-option"><input type="radio" name="payment" value="Visa"> 💳 Visa</label>
+   <label class="payment-option"><input type="radio" name="payment" value="Mastercard"> 💳 Mastercard</label>
+   <label class="payment-option"><input type="radio" name="payment" value="Apple Pay">  Apple Pay</label>
+   <label class="payment-option"><input type="radio" name="payment" value="STC Bank"> 📱 STC Bank</label>
+   <label class="payment-option"><input type="radio" name="payment" value="الدفع عند الاستلام"> 🚚 عند الاستلام</label>
+  </div></div>
+  <div class="summary-line total"><span>المبلغ المطلوب</span><b id="checkoutTotal">${money(totalAmount())}</b></div>
+  <button class="btn" type="submit">تأكيد الطلب التجريبي</button>
+ </form>`;
+ document.getElementById("orderForm").addEventListener("submit",arguments.callee);
+}
+
+renderProducts();
+updateCart();
+</script>
+</body>
+</html>
