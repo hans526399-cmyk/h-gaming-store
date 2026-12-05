@@ -1,0 +1,442 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIRA Store</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+
+*{box-sizing:border-box}
+body{margin:0;background:#f7f7f7;color:#191919;font-family:Cairo,Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+header{height:72px;background:white;border-bottom:1px solid #eee;display:flex;align-items:center;justify-content:space-between;padding:0 7%;position:sticky;top:0;z-index:5}
+.logo{font-size:27px;font-weight:900;letter-spacing:2px}
+.logo span{color:#e50914}
+nav{display:flex;gap:25px}
+nav a{text-decoration:none;color:#555;font-size:13px}
+.actions{display:flex;gap:9px}
+.login,.cart{padding:9px 15px;border-radius:7px;font-weight:700}
+.login{background:white;border:1px solid #ddd}
+.cart{background:#171717;color:white;border:0}
+
+.hero{background:white;padding:55px 8%;display:flex;align-items:center;justify-content:space-between;min-height:340px}
+.hero-copy{max-width:560px}
+.eyebrow{font-size:12px;color:#e50914;font-weight:800}
+.hero h1{font-size:clamp(30px,5vw,43px);line-height:1.5;margin:12px 0}
+.hero h1 span{color:#e50914}
+.hero p{color:#777;line-height:2;font-size:14px}
+.hero-mark{font-size:140px;font-weight:900;color:#e50914}
+.primary{border:0;background:#e50914;color:white;padding:13px 22px;border-radius:7px;font-weight:800;margin-top:15px}
+
+.content{max-width:1080px;margin:50px auto;padding:0 20px}
+.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.heading h2{font-size:22px}
+.heading span{font-size:12px;color:#888}
+
+.product{display:grid;grid-template-columns:1fr 1fr;background:white;border:1px solid #eaeaea;border-radius:12px;overflow:hidden;cursor:pointer}
+.product-image{min-height:320px;background:white;padding:18px;display:flex;align-items:center;justify-content:center;position:relative}
+.product-image img{width:100%;max-width:340px;height:290px;object-fit:contain}
+.sale{position:absolute;top:18px;right:18px;background:#e50914;color:white;padding:5px 12px;border-radius:5px;font-size:12px;font-weight:800}
+.details{padding:38px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid #eee}
+.category{font-size:12px;color:#999}
+.details h3{font-size:25px;margin:10px 0}
+.description{font-size:14px;color:#777;line-height:2}
+.prices{display:flex;align-items:center;gap:12px}
+.old{color:#aaa;text-decoration:line-through;font-size:14px}
+.new{color:#e50914;font-size:27px;font-weight:900}
+.details .primary{width:100%;margin-top:22px}
+.notes{font-size:11px;color:#888;margin-top:14px}
+
+footer{text-align:center;background:#171717;color:#aaa;padding:28px;font-size:12px}
+footer b{font-size:20px;color:white}
+
+.overlay{position:fixed;inset:0;z-index:20;background:#0009;display:flex;align-items:center;justify-content:center;padding:12px;overflow-y:auto}
+.hidden{display:none!important}
+.modal{background:white;width:100%;max-width:450px;max-height:90vh;overflow-y:auto;padding:27px 24px;border-radius:12px;position:relative}
+.close{position:absolute;left:14px;top:14px;border:0;background:#f1f1f1;width:32px;height:32px;border-radius:50%}
+.modal h2{font-size:22px;margin:0}
+.subtitle{color:#888;font-size:12px;margin:7px 0 20px}
+
+.field{margin-bottom:15px}
+.field label{display:block;font-size:13px;margin-bottom:7px}
+.field input{
+ display:block;width:100%;height:50px;padding:12px;
+ border:1px solid #ddd;border-radius:7px;
+ background:#fff;color:#171717;
+ font-family:Arial,sans-serif;font-size:17px;
+ direction:rtl;text-align:right;
+ outline:none;pointer-events:auto;
+ -webkit-appearance:none;appearance:none;
+}
+.field input:focus{border-color:#e50914;box-shadow:0 0 0 2px #e5091415}
+.field input::placeholder{color:#aaa}
+
+.full{width:100%;height:49px;border:0;border-radius:7px;background:#e50914;color:white;font-weight:800}
+
+.plan{width:100%;border:1px solid #ddd;background:white;border-radius:8px;padding:14px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;text-align:right}
+.plan.active{border:2px solid #e50914;background:#fff8f8}
+.plan strong{font-size:14px}
+.plan small{display:block;color:#888;font-size:11px;margin-top:4px}
+.plan-price{text-align:left}
+.plan-price b{font-size:17px}
+.plan-price del{display:block;color:#aaa;font-size:11px}
+
+.total{display:flex;justify-content:space-between;border-top:1px solid #eee;padding:16px 0;margin-top:9px;font-weight:800}
+.payments{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0}
+.pay{background:white;border:1px solid #ddd;border-radius:7px;padding:12px;font-weight:700}
+.pay.active{border:2px solid #e50914;background:#fff8f8}
+
+.toast{position:fixed;z-index:50;bottom:20px;left:50%;transform:translateX(-50%);background:#222;color:white;padding:12px 19px;border-radius:8px;font-size:13px;display:none}
+
+@media(max-width:650px){
+ nav{display:none}
+ .hero{padding:38px 7%;min-height:280px}
+ .hero-mark{font-size:80px}
+ .product{grid-template-columns:1fr}
+ .product-image{min-height:260px}
+ .product-image img{height:240px}
+ .details{border-right:0;border-top:1px solid #eee;padding:24px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">MI<span>RA</span></div>
+ <nav>
+  <a href="#top">الرئيسية</a>
+  <a href="#product">المنتج</a>
+  <a href="#footer">من نحن</a>
+ </nav>
+ <div class="actions">
+  <button class="cart" id="cartBtn">السلة 🛒</button>
+  <button class="login" id="loginBtn">تسجيل الدخول</button>
+ </div>
+</header>
+
+<section class="hero" id="top">
+ <div class="hero-copy">
+  <div class="eyebrow">MIRA DIGITAL STORE</div>
+  <h1>ترفيه بلا حدود،<br><span>بسعر أفضل.</span></h1>
+  <p>اكتشف اشتراك Netflix واستمتع بمشاهدة الأفلام والمسلسلات في تجربة ترفيهية مميزة.</p>
+  <button class="primary" id="discoverBtn">اكتشف العرض ←</button>
+ </div>
+ <div class="hero-mark">M.</div>
+</section>
+
+<main class="content" id="product">
+ <div class="heading">
+  <h2>المنتج المتوفر</h2>
+  <span>منتج واحد · عرض خاص</span>
+ </div>
+
+ <div class="product" id="productCard">
+  <div class="product-image">
+   <span class="sale">خصم 30%</span>
+   <img src="netflix-card.jpeg" alt="Netflix">
+  </div>
+
+  <div class="details">
+   <div class="category">الاشتراكات الرقمية / الترفيه</div>
+   <h3>Netflix Premium</h3>
+   <p class="description">استمتع بعالم من الأفلام والمسلسلات والبرامج التلفزيونية مع اشتراك Netflix.</p>
+
+   <div class="prices">
+    <span class="old">50 ر.س</span>
+    <span class="new">35 ر.س</span>
+   </div>
+
+   <button class="primary" id="detailsBtn">عرض تفاصيل الاشتراك</button>
+   <div class="notes">✓ خيارات اشتراك متعددة · ✓ تجربة تسوق سهلة</div>
+  </div>
+ </div>
+</main>
+
+<footer id="footer">
+ <b>MIRA</b>
+ <p>متجر للاشتراكات الرقمية</p>
+ <p>© 2026 MIRA - مشروع تعليمي تجريبي</p>
+</footer>
+
+<!-- تسجيل الدخول -->
+<div class="overlay hidden" id="loginModal">
+ <section class="modal">
+  <button class="close" data-close="loginModal">×</button>
+  <h2>مرحباً بك في MIRA</h2>
+  <p class="subtitle">سجل الدخول للمتابعة</p>
+
+  <form id="loginForm">
+   <div class="field">
+    <label for="name">الاسم الكامل</label>
+    <input id="name" type="text" autocomplete="off" placeholder="اكتب اسمك" required>
+   </div>
+
+   <div class="field">
+    <label for="email">البريد الإلكتروني</label>
+    <input id="email" type="email" autocomplete="off" placeholder="example@email.com" required>
+   </div>
+
+   <div class="field">
+    <label for="password">كلمة المرور</label>
+    <input id="password" type="password" autocomplete="new-password" placeholder="كلمة مرور تجريبية" required>
+   </div>
+
+   <button class="full" type="submit">تسجيل الدخول</button>
+  </form>
+
+  <p class="subtitle" style="margin-top:15px">
+   نموذج تجريبي فقط. لا تدخل كلمة مرورك الحقيقية.
+  </p>
+ </section>
+</div>
+
+<!-- تفاصيل المنتج -->
+<div class="overlay hidden" id="productModal">
+ <section class="modal">
+  <button class="close" data-close="productModal">×</button>
+  <h2>Netflix Premium</h2>
+  <p class="subtitle">اختر الباقة المناسبة لك</p>
+
+  <button class="plan active" id="monthly">
+   <span><strong>اشتراك شهري</strong><small>مدة الاشتراك: شهر واحد</small></span>
+   <span class="plan-price"><b>35 ر.س</b><del>50 ر.س</del></span>
+  </button>
+
+  <button class="plan" id="yearly">
+   <span><strong>اشتراك سنوي</strong><small>مدة الاشتراك: 12 شهراً</small></span>
+   <span class="plan-price"><b>300 ر.س</b><del>420 ر.س</del></span>
+  </button>
+
+  <div class="total">
+   <span>السعر النهائي</span>
+   <span id="productPrice">35 ر.س</span>
+  </div>
+
+  <button class="full" id="addCartBtn">إضافة إلى السلة</button>
+ </section>
+</div>
+
+<!-- السلة -->
+<div class="overlay hidden" id="cartModal">
+ <section class="modal">
+  <button class="close" data-close="cartModal">×</button>
+  <h2>سلة المشتريات</h2>
+  <p class="subtitle">تفاصيل طلبك</p>
+  <div id="cartContent">السلة فارغة</div>
+
+  <div class="total">
+   <span>الإجمالي</span>
+   <span id="cartPrice">0 ر.س</span>
+  </div>
+
+  <button class="full" id="checkoutBtn">متابعة الدفع</button>
+ </section>
+</div>
+
+<!-- الدفع -->
+<div class="overlay hidden" id="paymentModal">
+ <section class="modal">
+  <button class="close" data-close="paymentModal">×</button>
+  <h2>إتمام الطلب</h2>
+  <p class="subtitle">اختر وسيلة الدفع</p>
+
+  <div class="payments">
+   <button class="pay active">مدى</button>
+   <button class="pay">Visa</button>
+   <button class="pay">Mastercard</button>
+   <button class="pay">Apple Pay</button>
+   <button class="pay">STC Pay</button>
+   <button class="pay">PayPal</button>
+  </div>
+
+  <div class="total">
+   <span>المبلغ</span>
+   <span id="finalPrice">35 ر.س</span>
+  </div>
+
+  <button class="full" id="finishBtn">تأكيد الطلب التجريبي</button>
+  <p class="subtitle" style="margin-top:15px">محاكاة تعليمية فقط، لا يتم خصم أي مبلغ حقيقي.</p>
+ </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+
+let userName = "";
+let selectedPlan = "monthly";
+let cartItem = null;
+
+const $ = id => document.getElementById(id);
+
+function show(id){
+ $(id).classList.remove("hidden");
+}
+
+function hide(id){
+ $(id).classList.add("hidden");
+}
+
+let toastTimer;
+function toast(message){
+ const el = $("toast");
+ el.textContent = message;
+ el.style.display = "block";
+ clearTimeout(toastTimer);
+ toastTimer = setTimeout(()=>el.style.display="none",2500);
+}
+
+// فتح النوافذ
+$("loginBtn").addEventListener("click",()=>show("loginModal"));
+$("detailsBtn").addEventListener("click",()=>show("productModal"));
+$("productCard").addEventListener("click",()=>show("productModal"));
+$("cartBtn").addEventListener("click",()=>{
+ updateCart();
+ show("cartModal");
+});
+
+$("discoverBtn").addEventListener("click",()=>{
+ $("product").scrollIntoView({behavior:"smooth"});
+});
+
+// إغلاق النوافذ
+document.querySelectorAll("[data-close]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  hide(button.dataset.close);
+ });
+});
+
+document.querySelectorAll(".overlay").forEach(overlay=>{
+ overlay.addEventListener("click",e=>{
+  if(e.target===overlay) overlay.classList.add("hidden");
+ });
+});
+
+// تسجيل الدخول
+$("loginForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const name=$("name").value.trim();
+ const email=$("email").value.trim();
+ const password=$("password").value;
+
+ if(!name){
+  $("name").focus();
+  toast("اكتب اسمك");
+  return;
+ }
+
+ if(!email || !$("email").validity.valid){
+  $("email").focus();
+  toast("اكتب بريداً إلكترونياً صحيحاً");
+  return;
+ }
+
+ if(!password){
+  $("password").focus();
+  toast("اكتب كلمة المرور");
+  return;
+ }
+
+ userName=name;
+ $("loginBtn").textContent=name.split(/\s+/)[0];
+
+ $("password").value="";
+ hide("loginModal");
+ toast("مرحباً بك في MIRA");
+});
+
+// اختيار الاشتراك
+function choosePlan(plan){
+ selectedPlan=plan;
+
+ $("monthly").classList.toggle("active",plan==="monthly");
+ $("yearly").classList.toggle("active",plan==="yearly");
+
+ $("productPrice").textContent=
+ plan==="monthly"?"35 ر.س":"300 ر.س";
+}
+
+$("monthly").addEventListener("click",()=>choosePlan("monthly"));
+$("yearly").addEventListener("click",()=>choosePlan("yearly"));
+
+// إضافة للسلة
+$("addCartBtn").addEventListener("click",()=>{
+ cartItem={
+  name:selectedPlan==="monthly"?"Netflix - اشتراك شهري":"Netflix - اشتراك سنوي",
+  price:selectedPlan==="monthly"?35:300
+ };
+
+ hide("productModal");
+ updateCart();
+ toast("تمت إضافة الاشتراك للسلة");
+});
+
+function updateCart(){
+ $("cartContent").textContent="";
+
+ if(!cartItem){
+  $("cartContent").textContent="السلة فارغة";
+  $("cartPrice").textContent="0 ر.س";
+  return;
+ }
+
+ const title=document.createElement("strong");
+ title.textContent=cartItem.name;
+
+ const price=document.createElement("p");
+ price.textContent=cartItem.price+" ر.س";
+ price.style.color="#e50914";
+
+ $("cartContent").append(title,price);
+ $("cartPrice").textContent=cartItem.price+" ر.س";
+}
+
+// الانتقال للدفع
+$("checkoutBtn").addEventListener("click",()=>{
+ if(!cartItem){
+  toast("السلة فارغة");
+  return;
+ }
+
+ if(!userName){
+  hide("cartModal");
+  show("loginModal");
+  toast("سجل الدخول أولاً");
+  return;
+ }
+
+ $("finalPrice").textContent=cartItem.price+" ر.س";
+ hide("cartModal");
+ show("paymentModal");
+});
+
+// اختيار وسيلة الدفع
+document.querySelectorAll(".pay").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".pay").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+ });
+});
+
+// تأكيد الطلب
+$("finishBtn").addEventListener("click",()=>{
+ if(!cartItem)return;
+
+ cartItem=null;
+ updateCart();
+ hide("paymentModal");
+ toast("تم تسجيل الطلب التجريبي بنجاح ✓");
+});
+
+})();
+</script>
+
+</body>
+</html>
